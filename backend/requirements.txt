@@ -8,5 +8,5 @@ langgraph==1.2.12
 langgraph-checkpoint-postgres==3.1.2
 pydantic==2.13.5
 langchain-community==0.4.2
-ddgs==9.16.0
+ddgs==9.14.4
 langchain-groq==1.2.1
