@@ -71,7 +71,7 @@ tools = [calculator, get_stock_price,search_tool]
 llm2 = ChatGroq(
             model="openai/gpt-oss-20b",
             temperature=0.3,
-            max_retries=2,
+            max_retries=5,
         )
 
 model = llm2.bind_tools(tools)
