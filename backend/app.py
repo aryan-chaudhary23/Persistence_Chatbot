@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 load_dotenv()
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, START, END
-from langchain_huggingface import HuggingFaceEndpoint, ChatHuggingFace
+from langchain_groq import ChatGroq
 from langchain_core.messages import BaseMessage, HumanMessage
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.postgres import PostgresSaver
@@ -68,13 +68,11 @@ def get_stock_price(symbol: str) -> dict:
 
 tools = [calculator, get_stock_price,search_tool]
 
-llm = HuggingFaceEndpoint(
-    repo_id="openai/gpt-oss-20b",
-    task="conversational",
-    temperature=0.3,
-    max_new_tokens=4096,
-)
-llm2=ChatHuggingFace(llm=llm)
+llm2 = ChatGroq(
+            model="openai/gpt-oss-20b",
+            temperature=0.3,
+            max_retries=2,
+        )
 
 model = llm2.bind_tools(tools)
 llm_with_tools  = model.bind_tools(tools)
