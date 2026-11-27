@@ -18,6 +18,17 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langchain_community.tools import DuckDuckGoSearchRun
 from langchain_core.tools import tool
 import requests
+from langchain_community.tools import DuckDuckGoSearchRun
+from langchain_community.utilities import DuckDuckGoSearchAPIWrapper
+
+search_wrapper = DuckDuckGoSearchAPIWrapper(
+    backend="duckduckgo",
+    max_results=5,
+)
+
+search_tool = DuckDuckGoSearchRun(
+    api_wrapper=search_wrapper,
+)
 
 app = FastAPI()
 app.add_middleware(
@@ -28,7 +39,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-search_tool = DuckDuckGoSearchRun(region="us-en")
+search_wrapper = DuckDuckGoSearchAPIWrapper(
+    backend="duckduckgo",
+    max_results=5,
+)
+
+search_tool = DuckDuckGoSearchRun(
+    api_wrapper=search_wrapper,
+)
 @tool
 def calculator(first_num:float, second_num: float, operation:str) -> dict:
     """ 
